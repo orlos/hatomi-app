@@ -4,7 +4,7 @@
  * Badge para mostrar alertas con severidad
  */
 
-import { cn } from '@/lib/utils'
+import { cn } from '@/shared/utils/cn'
 import type { AlertType, AlertSeverity } from '../types'
 import { ALERT_TYPE_LABELS, ALERT_SEVERITY_LABELS } from '../types'
 

@@ -6,7 +6,7 @@
 
 import { formatDate, formatLiters } from '../utils'
 import { SessionBadge } from './SessionBadge'
-import { cn } from '@/lib/utils'
+import { cn } from '@/shared/utils/cn'
 import type { MilkRecord } from '../types'
 import { MILK_QUALITY_LABELS, ABNORMALITY_LABELS } from '../types'
 

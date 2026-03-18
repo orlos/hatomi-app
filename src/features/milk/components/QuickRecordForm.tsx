@@ -10,7 +10,7 @@
 import { useState } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
-import { Button } from '@/components/ui/button'
+import { Button } from '@/shared/components/ui/button'
 import {
   Form,
   FormControl,
@@ -18,19 +18,19 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from '@/components/ui/form'
+} from '@/shared/components/ui/form'
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select'
-import { Textarea } from '@/components/ui/textarea'
+} from '@/shared/components/ui/select'
+import { Textarea } from '@/shared/components/ui/textarea'
 import { toast } from 'sonner'
 import { quickRecordSchema, type QuickRecordFormData } from '../schemas'
 import { useQuickRecord } from '../hooks'
-import { cn } from '@/lib/utils'
+import { cn } from '@/shared/utils/cn'
 
 interface QuickRecordFormProps {
   animals: Array<{ id: string; identifier: string; name?: string }>

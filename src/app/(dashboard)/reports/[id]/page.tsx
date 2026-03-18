@@ -21,12 +21,12 @@ import { toast } from 'sonner'
 const MOCK_COMPANY_ID = 'demo-company'
 
 export default function ReportDetailPage({ params }: { params: Promise<{ id: string }> }) {
-  const resolvedParams = use(params)
+  const { id } = use(params)
   const router = useRouter()
   const companyId = MOCK_COMPANY_ID
 
   // Queries
-  const { data: report, isLoading, error } = useReportById(resolvedParams.id, companyId)
+  const { data: report, isLoading, error } = useReportById(id, companyId)
 
   // Mutations
   const deleteMutation = useDeleteReport()

@@ -5,7 +5,7 @@
  */
 
 import { formatDate, formatLiters } from '../utils'
-import { cn } from '@/lib/utils'
+import { cn } from '@/shared/utils/cn'
 import type { DailyProduction } from '../types'
 
 interface DailyProductionCardProps {

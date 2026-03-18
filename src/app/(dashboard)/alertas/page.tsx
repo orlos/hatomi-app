@@ -110,77 +110,70 @@ export default function AlertsPage() {
   }
   
   return (
-    <div className="min-h-screen bg-gray-50 pb-20">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
       {/* Header */}
-      <div className="bg-white border-b border-gray-200 sticky top-0 z-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-2xl font-bold text-gray-900">Alertas</h1>
-              <p className="text-sm text-gray-600 mt-1">
-                Gestiona todas las alertas de tu operación
-              </p>
-            </div>
-            
-            {/* Refresh button */}
-            <button
-              onClick={() => window.location.reload()}
-              className="px-4 py-2 text-sm font-medium text-violet-700 bg-violet-50 hover:bg-violet-100 rounded-lg transition"
-            >
-              🔄 Actualizar
-            </button>
-          </div>
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900">Alertas</h1>
+          <p className="text-sm text-gray-600 mt-1">
+            Gestiona todas las alertas de tu operación
+          </p>
         </div>
+        
+        {/* Refresh button */}
+        <button
+          onClick={() => window.location.reload()}
+          className="px-4 py-2 text-sm font-medium text-violet-700 bg-violet-50 hover:bg-violet-100 rounded-lg transition"
+        >
+          🔄 Actualizar
+        </button>
       </div>
       
-      {/* Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-        {/* Stats Dashboard */}
-        {stats && (
-          <AlertStats 
-            stats={stats} 
-            loading={loadingStats}
-          />
-        )}
-        
-        {/* Filters */}
-        <AlertFilters 
-          filters={filters}
-          onChange={setFilters}
+      {/* Stats Dashboard */}
+      {stats && (
+        <AlertStats 
+          stats={stats} 
+          loading={loadingStats}
         />
-        
-        {/* Alert List */}
-        <div className="bg-white rounded-xl border border-gray-200 p-6">
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="text-lg font-bold text-gray-900">
-              {filters.status === AlertStatus.ACTIVE && 'Alertas Activas'}
-              {filters.status === AlertStatus.ACKNOWLEDGED && 'Alertas Reconocidas'}
-              {filters.status === AlertStatus.RESOLVED && 'Alertas Resueltas'}
-              {filters.status === AlertStatus.DISMISSED && 'Alertas Ignoradas'}
-              {!filters.status && 'Todas las Alertas'}
-            </h2>
-            <span className="text-sm text-gray-600">
-              {alerts.length} {alerts.length === 1 ? 'alerta' : 'alertas'}
-            </span>
-          </div>
-          
-          <AlertList
-            alerts={alerts}
-            loading={loadingAlerts}
-            emptyMessage={
-              filters.status === AlertStatus.ACTIVE
-                ? '¡Excelente! No tienes alertas activas'
-                : filters.search
-                ? 'No se encontraron alertas con esos criterios'
-                : 'No hay alertas para mostrar'
-            }
-            emptyIcon={filters.status === AlertStatus.ACTIVE ? '🎉' : '🔍'}
-            onView={handleView}
-            onResolve={handleResolve}
-            onDismiss={handleDismiss}
-            onAcknowledge={handleAcknowledge}
-          />
+      )}
+      
+      {/* Filters */}
+      <AlertFilters 
+        filters={filters}
+        onChange={setFilters}
+      />
+      
+      {/* Alert List */}
+      <div className="bg-white rounded-xl border border-gray-200 p-6">
+        <div className="flex items-center justify-between mb-6">
+          <h2 className="text-lg font-bold text-gray-900">
+            {filters.status === AlertStatus.ACTIVE && 'Alertas Activas'}
+            {filters.status === AlertStatus.ACKNOWLEDGED && 'Alertas Reconocidas'}
+            {filters.status === AlertStatus.RESOLVED && 'Alertas Resueltas'}
+            {filters.status === AlertStatus.DISMISSED && 'Alertas Ignoradas'}
+            {!filters.status && 'Todas las Alertas'}
+          </h2>
+          <span className="text-sm text-gray-600">
+            {alerts.length} {alerts.length === 1 ? 'alerta' : 'alertas'}
+          </span>
         </div>
+        
+        <AlertList
+          alerts={alerts}
+          loading={loadingAlerts}
+          emptyMessage={
+            filters.status === AlertStatus.ACTIVE
+              ? '¡Excelente! No tienes alertas activas'
+              : filters.search
+              ? 'No se encontraron alertas con esos criterios'
+              : 'No hay alertas para mostrar'
+          }
+          emptyIcon={filters.status === AlertStatus.ACTIVE ? '🎉' : '🔍'}
+          onView={handleView}
+          onResolve={handleResolve}
+          onDismiss={handleDismiss}
+          onAcknowledge={handleAcknowledge}
+        />
       </div>
       
       {/* Modals */}

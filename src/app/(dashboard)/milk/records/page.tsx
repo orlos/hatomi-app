@@ -15,10 +15,10 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select'
-import { Input } from '@/components/ui/input'
-import { Button } from '@/components/ui/button'
-import { Skeleton } from '@/components/ui/skeleton'
+} from '@/shared/components/ui/select'
+import { Input } from '@/shared/components/ui/input'
+import { Button } from '@/shared/components/ui/button'
+import { Skeleton } from '@/shared/components/ui/skeleton'
 import type { MilkingSession, MilkQuality } from '@/features/milk/types'
 import { MILKING_SESSION_LABELS, MILK_QUALITY_LABELS } from '@/features/milk/types'
 

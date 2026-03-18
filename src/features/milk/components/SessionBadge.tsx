@@ -4,7 +4,7 @@
  * Badge visual para mostrar sesión de ordeño
  */
 
-import { cn } from '@/lib/utils'
+import { cn } from '@/shared/utils/cn'
 import type { MilkingSession } from '../types'
 import { MILKING_SESSION_LABELS } from '../types'
 

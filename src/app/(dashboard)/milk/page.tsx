@@ -8,16 +8,16 @@
 
 import { useMemo } from 'react'
 import Link from 'next/link'
-import { useProductionStatistics, useProductionTrend, useActiveAlerts, useMilkingAnimals } from '../hooks'
+import { useProductionStatistics, useProductionTrend, useActiveAlerts, useMilkingAnimals } from '@/features/milk/hooks'
 import {
   StatCard,
   QuickRecordForm,
   AlertBadge,
   ProductionChart,
   AnimalMilkCard,
-} from '../components'
-import { formatLiters, formatCurrency, formatPercentage } from '../utils'
-import { Skeleton } from '@/components/ui/skeleton'
+} from '@/features/milk/components'
+import { formatLiters, formatCurrency, formatPercentage } from '@/features/milk/utils'
+import { Skeleton } from '@/shared/components/ui/skeleton'
 
 export default function MilkDashboardPage() {
   // Mock data - TODO: Replace with real animals

@@ -6,14 +6,14 @@
 
 'use client'
 
-import { Movement } from '../../types'
+import { Movement } from '../types'
 import {
   formatMovementDate,
   formatMovementSummary,
   getMovementTypeColor,
   getMovementStatusColor,
-} from '../../utils/movement-helpers'
-import { MOVEMENT_TYPE_ICONS } from '../../types'
+} from '../utils/movement-helpers'
+import { MOVEMENT_TYPE_ICONS } from '../types'
 import { ArrowDown, User } from 'lucide-react'
 
 interface MovementCardProps {

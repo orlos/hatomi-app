@@ -5,11 +5,14 @@
 
 export function useCompany() {
   // Mock company data
+  const mockCompany = {
+    id: 'company-1',
+    name: 'Finca Demo',
+  }
+  
   return {
-    currentCompanyId: 'company-1',
-    currentCompany: {
-      id: 'company-1',
-      name: 'Finca Demo',
-    },
+    company: mockCompany, // For milk module
+    currentCompany: mockCompany, // For reproduction module (backward compatibility)
+    currentCompanyId: 'company-1', // For reproduction module (backward compatibility)
   }
 }

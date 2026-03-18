@@ -5,7 +5,7 @@
  */
 
 import { useQuery, type UseQueryOptions } from '@tanstack/react-query'
-import { useCompany } from '@/hooks/use-company'
+import { useCompany } from '@/features/auth/hooks/use-company'
 import { milkQueryKeys } from './query-keys'
 import type { DailyProduction, DailyProductionFilters } from '../types'
 import {

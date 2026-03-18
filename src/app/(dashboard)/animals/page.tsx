@@ -6,8 +6,8 @@
 
 'use client'
 
-import { useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { useState, useEffect } from 'react'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { Button } from '@/shared/components/ui/button'
 import { Card } from '@/shared/components/ui/card'
 import { Plus, Filter } from 'lucide-react'
@@ -19,11 +19,28 @@ import { LoadingState } from '@/features/animals/components/loading-state'
 import { FilterModal } from '@/features/animals/components/filter-modal'
 import type { AnimalFilters } from '@/features/animals/types'
 
+// Mock pastures map - replace with real data later
+const PASTURES_MAP: Record<string, string> = {
+  'pasture-001': 'Potrero Norte',
+  'pasture-002': 'Potrero Sur',
+  'pasture-003': 'Lote 1',
+  'pasture-004': 'Lote 2',
+}
+
 export default function AnimalsPage() {
   const router = useRouter()
+  const searchParams = useSearchParams()
   const [searchTerm, setSearchTerm] = useState('')
   const [filters, setFilters] = useState<AnimalFilters>({})
   const [isFilterModalOpen, setIsFilterModalOpen] = useState(false)
+
+  // Leer el parámetro de búsqueda de la URL al cargar
+  useEffect(() => {
+    const urlSearch = searchParams.get('search')
+    if (urlSearch) {
+      setSearchTerm(urlSearch)
+    }
+  }, [searchParams])
 
   // Fetch animals with filters
   const { data, isLoading, error } = useAnimals({
@@ -123,6 +140,11 @@ export default function AnimalsPage() {
               animal={animal}
               onClick={() => handleAnimalClick(animal.id)}
               showFarm
+              pastureName={
+                animal.currentPastureId
+                  ? PASTURES_MAP[animal.currentPastureId]
+                  : undefined
+              }
             />
           ))}
         </div>

@@ -4,7 +4,7 @@
  * Card para mostrar métricas en dashboard
  */
 
-import { cn } from '@/lib/utils'
+import { cn } from '@/shared/utils/cn'
 
 interface StatCardProps {
   title: string

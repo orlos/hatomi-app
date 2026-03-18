@@ -6,7 +6,7 @@
 
 'use client'
 
-import { useState } from 'react'
+import { use, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Button } from '@/shared/components/ui/button'
 import { Card } from '@/shared/components/ui/card'
@@ -26,14 +26,15 @@ import { ANIMAL_SEX_LABELS, ANIMAL_ORIGIN_LABELS, AnimalSex, AnimalOrigin } from
 import Image from 'next/image'
 
 interface AnimalDetailPageProps {
-  params: {
+  params: Promise<{
     id: string
-  }
+  }>
 }
 
 export default function AnimalDetailPage({ params }: AnimalDetailPageProps) {
+  const { id } = use(params)
   const router = useRouter()
-  const { data: animal, isLoading, error } = useAnimal({ id: params.id })
+  const { data: animal, isLoading, error } = useAnimal({ id })
   
   const [isStatusModalOpen, setIsStatusModalOpen] = useState(false)
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false)

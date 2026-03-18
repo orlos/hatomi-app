@@ -5,8 +5,8 @@
  */
 
 import { useQuery, useMutation, useQueryClient, type UseQueryOptions } from '@tanstack/react-query'
-import { useUser } from '@/hooks/use-user'
-import { useCompany } from '@/hooks/use-company'
+import { useUser } from '@/features/auth/hooks/use-user'
+import { useCompany } from '@/features/auth/hooks/use-company'
 import { milkQueryKeys } from './query-keys'
 import type { MilkRecord, CreateMilkRecordDTO, UpdateMilkRecordDTO, MilkRecordFilters, MilkingSession } from '../types'
 import {

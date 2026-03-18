@@ -6,7 +6,7 @@
 
 'use client'
 
-import { useState } from 'react'
+import { use, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useMovement, useReverseMovement } from '@/features/movements/hooks/use-movements'
 import {
@@ -21,18 +21,19 @@ import {
   MOVEMENT_TYPE_ICONS,
 } from '@/features/movements/types'
 import { ArrowLeft, ArrowDown, MoreVertical, RotateCcw, AlertTriangle } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { Button } from '@/shared/components/ui/button'
 import { toast } from 'sonner'
 
 interface MovementDetailPageProps {
-  params: {
+  params: Promise<{
     id: string
-  }
+  }>
 }
 
 export default function MovementDetailPage({ params }: MovementDetailPageProps) {
+  const { id } = use(params)
   const router = useRouter()
-  const { data: movement, isLoading } = useMovement(params.id)
+  const { data: movement, isLoading } = useMovement(id)
   const reverseMutation = useReverseMovement()
   const [showReverseModal, setShowReverseModal] = useState(false)
   const [reverseReason, setReverseReason] = useState('')

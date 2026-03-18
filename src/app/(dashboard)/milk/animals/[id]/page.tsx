@@ -6,7 +6,7 @@
 
 'use client'
 
-import { useMemo } from 'react'
+import { use, useMemo } from 'react'
 import Link from 'next/link'
 import {
   useCurrentLactationCycle,
@@ -23,17 +23,17 @@ import {
 } from '@/features/milk/components'
 import { formatLiters, formatDaysInMilk, formatDate } from '@/features/milk/utils'
 import { LACTATION_STATUS_LABELS } from '@/features/milk/types'
-import { Skeleton } from '@/components/ui/skeleton'
-import { Button } from '@/components/ui/button'
+import { Skeleton } from '@/shared/components/ui/skeleton'
+import { Button } from '@/shared/components/ui/button'
 
 interface AnimalDetailPageProps {
-  params: {
+  params: Promise<{
     id: string
-  }
+  }>
 }
 
 export default function AnimalDetailPage({ params }: AnimalDetailPageProps) {
-  const animalId = params.id
+  const { id: animalId } = use(params)
 
   // Mock animal name - TODO: Get from real animal data
   const animalName = useMemo(() => `Animal ${animalId.slice(-4)}`, [animalId])

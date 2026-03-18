@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { Logo } from '@/shared/components/ui/logo'
 
 export default function AuthLayout({
   children,
@@ -10,8 +11,8 @@ export default function AuthLayout({
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
           <div className="mb-4 flex justify-center">
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary-500 shadow-lg">
-              <span className="text-2xl font-bold text-white">H</span>
+            <div className="h-16 w-16 text-[64px]">
+              <Logo />
             </div>
           </div>
           <h1 className="text-3xl font-bold text-gray-900">Hatomi</h1>

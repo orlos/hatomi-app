@@ -187,6 +187,8 @@ export const quickRecordSchema = z.object({
   notes: z.string().max(200).optional(),
 })
 
+export type QuickRecordFormData = z.infer<typeof quickRecordSchema>
+
 /**
  * Schema para meta de producción
  */

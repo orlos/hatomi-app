@@ -6,7 +6,7 @@
 
 'use client'
 
-import { useState, useEffect } from 'react'
+import { use, useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { Button } from '@/shared/components/ui/button'
 import { Card } from '@/shared/components/ui/card'
@@ -30,12 +30,13 @@ const STEPS = [
 ]
 
 interface EditAnimalPageProps {
-  params: {
+  params: Promise<{
     id: string
-  }
+  }>
 }
 
 export default function EditAnimalPage({ params }: EditAnimalPageProps) {
+  const { id } = use(params)
   const router = useRouter()
   const [currentStep, setCurrentStep] = useState(0)
   const [formData, setFormData] = useState<AnimalFormData>({
@@ -45,7 +46,7 @@ export default function EditAnimalPage({ params }: EditAnimalPageProps) {
 
   // Fetch animal data
   const { data: animal, isLoading: isLoadingAnimal } = useAnimal({
-    id: params.id,
+    id,
   })
 
   const updateAnimal = useUpdateAnimal()
@@ -94,7 +95,7 @@ export default function EditAnimalPage({ params }: EditAnimalPageProps) {
 
     try {
       await updateAnimal.mutateAsync({
-        id: params.id,
+        id,
         data: {
           identifier: formData.identifier,
           name: formData.name,
@@ -112,7 +113,7 @@ export default function EditAnimalPage({ params }: EditAnimalPageProps) {
         },
       })
 
-      router.push(`/animals/${params.id}`)
+      router.push(`/animals/${id}`)
     } catch (error) {
       console.error('Error updating animal:', error)
     }

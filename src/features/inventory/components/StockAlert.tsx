@@ -8,7 +8,8 @@
 
 import { useState } from 'react'
 import type { InventoryAlert, InventoryAlertType, AlertSeverity } from '../types'
-import { INVENTORY_ALERT_TYPE_LABELS, ALERT_SEVERITY_LABELS, formatRelativeDate } from '../utils'
+import { INVENTORY_ALERT_TYPE_LABELS, ALERT_SEVERITY_LABELS } from '../types'
+import { formatRelativeDate } from '../utils'
 
 interface StockAlertProps {
   alert: InventoryAlert

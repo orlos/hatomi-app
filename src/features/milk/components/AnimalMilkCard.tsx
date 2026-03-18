@@ -6,7 +6,7 @@
 
 import { formatLiters, formatDaysInMilk } from '../utils'
 import { AlertBadge } from './AlertBadge'
-import { cn } from '@/lib/utils'
+import { cn } from '@/shared/utils/cn'
 import type { MilkingAnimal } from '../types'
 import { LACTATION_STATUS_LABELS } from '../types'
 

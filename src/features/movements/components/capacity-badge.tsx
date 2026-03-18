@@ -10,8 +10,8 @@ import {
   calculateCapacityLevel,
   getCapacityEmoji,
   formatCapacity,
-} from '../../utils/movement-helpers'
-import { CAPACITY_LEVEL_COLORS } from '../../types'
+} from '../utils/movement-helpers'
+import { CAPACITY_LEVEL_COLORS } from '../types'
 
 interface CapacityBadgeProps {
   currentLoad: number

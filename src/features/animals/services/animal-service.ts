@@ -3,10 +3,9 @@
  * 
  * Service layer for animal-related API calls.
  * Handles all communication with Amplify backend.
+ * Falls back to mock data when Amplify is not configured.
  */
 
-import { generateClient } from 'aws-amplify/data'
-import type { Schema } from '@/amplify/data/resource'
 import type {
   Animal,
   CreateAnimalDTO,
@@ -16,8 +15,18 @@ import type {
   AnimalSort,
   AnimalListResponse,
 } from '../types'
+import { MOCK_ANIMALS } from './mock-animals'
 
-const client = generateClient<Schema>()
+// Flag to use mock data (true when Amplify is not configured)
+const USE_MOCK_DATA = true
+
+// Amplify client (commented out for now)
+// import { generateClient } from 'aws-amplify/data'
+// import type { Schema } from '@/amplify/data/resource'
+// const client = generateClient<Schema>()
+
+// Mock data storage
+let mockAnimalsStore = [...MOCK_ANIMALS]
 
 // ============================================
 // Query Functions
@@ -33,27 +42,52 @@ export async function getAnimals(
   nextToken?: string
 ): Promise<AnimalListResponse> {
   try {
-    const { data, errors, nextToken: token } = await client.models.Animal.list({
-      filter: buildFilters(filters),
-      limit,
-      nextToken,
-    })
-
-    if (errors) {
-      throw new Error(errors[0].message)
+    if (USE_MOCK_DATA) {
+      // Mock implementation
+      await new Promise((resolve) => setTimeout(resolve, 300)) // Simulate network delay
+      
+      let items = [...mockAnimalsStore]
+      
+      // Apply filters
+      if (filters) {
+        items = applyFilters(items, filters)
+      }
+      
+      // Apply sorting
+      if (sort) {
+        items = sortAnimals(items, sort)
+      }
+      
+      // Apply limit
+      items = items.slice(0, limit)
+      
+      return {
+        items,
+        nextToken: undefined,
+        total: items.length,
+      }
     }
-
-    // Apply client-side sorting if needed
-    let items = data as Animal[]
-    if (sort) {
-      items = sortAnimals(items, sort)
-    }
-
-    return {
-      items,
-      nextToken: token,
-      total: data.length,
-    }
+    
+    // Original Amplify implementation (commented out)
+    // const { data, errors, nextToken: token } = await client.models.Animal.list({
+    //   filter: buildFilters(filters),
+    //   limit,
+    //   nextToken,
+    // })
+    // if (errors) {
+    //   throw new Error(errors[0].message)
+    // }
+    // let items = data as Animal[]
+    // if (sort) {
+    //   items = sortAnimals(items, sort)
+    // }
+    // return {
+    //   items,
+    //   nextToken: token,
+    //   total: data.length,
+    // }
+    
+    throw new Error('Amplify not configured')
   } catch (error) {
     console.error('Error fetching animals:', error)
     throw error
@@ -65,13 +99,11 @@ export async function getAnimals(
  */
 export async function getAnimalById(id: string): Promise<Animal | null> {
   try {
-    const { data, errors } = await client.models.Animal.get({ id })
-
-    if (errors) {
-      throw new Error(errors[0].message)
+    if (USE_MOCK_DATA) {
+      await new Promise((resolve) => setTimeout(resolve, 200))
+      return mockAnimalsStore.find((a) => a.id === id) || null
     }
-
-    return data as Animal | null
+    throw new Error('Amplify not configured')
   } catch (error) {
     console.error('Error fetching animal:', error)
     throw error
@@ -86,18 +118,13 @@ export async function getAnimalByIdentifier(
   companyId: string
 ): Promise<Animal | null> {
   try {
-    const { data, errors } = await client.models.Animal.list({
-      filter: {
-        identifier: { eq: identifier },
-        companyId: { eq: companyId },
-      },
-    })
-
-    if (errors) {
-      throw new Error(errors[0].message)
+    if (USE_MOCK_DATA) {
+      await new Promise((resolve) => setTimeout(resolve, 200))
+      return mockAnimalsStore.find(
+        (a) => a.identifier === identifier && a.companyId === companyId
+      ) || null
     }
-
-    return data[0] as Animal | null
+    throw new Error('Amplify not configured')
   } catch (error) {
     console.error('Error fetching animal by identifier:', error)
     throw error
@@ -113,22 +140,19 @@ export async function searchAnimals(
   limit = 20
 ): Promise<Animal[]> {
   try {
-    const { data, errors } = await client.models.Animal.list({
-      filter: {
-        companyId: { eq: companyId },
-        or: [
-          { identifier: { contains: searchTerm } },
-          { name: { contains: searchTerm } },
-        ],
-      },
-      limit,
-    })
-
-    if (errors) {
-      throw new Error(errors[0].message)
+    if (USE_MOCK_DATA) {
+      await new Promise((resolve) => setTimeout(resolve, 200))
+      const lowerSearch = searchTerm.toLowerCase()
+      return mockAnimalsStore
+        .filter(
+          (a) =>
+            a.companyId === companyId &&
+            (a.identifier.toLowerCase().includes(lowerSearch) ||
+              a.name?.toLowerCase().includes(lowerSearch))
+        )
+        .slice(0, limit)
     }
-
-    return data as Animal[]
+    throw new Error('Amplify not configured')
   } catch (error) {
     console.error('Error searching animals:', error)
     throw error
@@ -144,23 +168,24 @@ export async function searchAnimals(
  */
 export async function createAnimal(data: CreateAnimalDTO): Promise<Animal> {
   try {
-    const { data: animal, errors } = await client.models.Animal.create({
-      ...data,
-      species: 'bovine', // MVP: only bovines
-      status: 'active',
-      statusChangedAt: new Date().toISOString(),
-      lastLocationUpdate: new Date().toISOString(),
-      photos: data.photos || [],
-      primaryPhotoIndex: 0,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-    })
-
-    if (errors) {
-      throw new Error(errors[0].message)
+    if (USE_MOCK_DATA) {
+      await new Promise((resolve) => setTimeout(resolve, 500))
+      const newAnimal: Animal = {
+        id: `animal-${Date.now()}`,
+        ...data,
+        species: 'bovine',
+        status: 'active',
+        statusChangedAt: new Date().toISOString(),
+        lastLocationUpdate: new Date().toISOString(),
+        photos: data.photos || [],
+        primaryPhotoIndex: 0,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      }
+      mockAnimalsStore.push(newAnimal)
+      return newAnimal
     }
-
-    return animal as Animal
+    throw new Error('Amplify not configured')
   } catch (error) {
     console.error('Error creating animal:', error)
     throw error
@@ -175,20 +200,23 @@ export async function updateAnimal(
   data: UpdateAnimalDTO
 ): Promise<Animal> {
   try {
-    const { data: animal, errors } = await client.models.Animal.update({
-      id,
-      ...data,
-      updatedAt: new Date().toISOString(),
-      ...(data.currentFarmId && {
-        lastLocationUpdate: new Date().toISOString(),
-      }),
-    })
-
-    if (errors) {
-      throw new Error(errors[0].message)
+    if (USE_MOCK_DATA) {
+      await new Promise((resolve) => setTimeout(resolve, 400))
+      const index = mockAnimalsStore.findIndex((a) => a.id === id)
+      if (index === -1) {
+        throw new Error('Animal not found')
+      }
+      mockAnimalsStore[index] = {
+        ...mockAnimalsStore[index],
+        ...data,
+        updatedAt: new Date().toISOString(),
+        ...(data.currentFarmId && {
+          lastLocationUpdate: new Date().toISOString(),
+        }),
+      }
+      return mockAnimalsStore[index]
     }
-
-    return animal as Animal
+    throw new Error('Amplify not configured')
   } catch (error) {
     console.error('Error updating animal:', error)
     throw error
@@ -203,19 +231,22 @@ export async function updateAnimalStatus(
   data: UpdateAnimalStatusDTO
 ): Promise<Animal> {
   try {
-    const { data: animal, errors } = await client.models.Animal.update({
-      id,
-      status: data.status,
-      statusReason: data.statusReason,
-      statusChangedAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-    })
-
-    if (errors) {
-      throw new Error(errors[0].message)
+    if (USE_MOCK_DATA) {
+      await new Promise((resolve) => setTimeout(resolve, 300))
+      const index = mockAnimalsStore.findIndex((a) => a.id === id)
+      if (index === -1) {
+        throw new Error('Animal not found')
+      }
+      mockAnimalsStore[index] = {
+        ...mockAnimalsStore[index],
+        status: data.status,
+        statusReason: data.statusReason,
+        statusChangedAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      }
+      return mockAnimalsStore[index]
     }
-
-    return animal as Animal
+    throw new Error('Amplify not configured')
   } catch (error) {
     console.error('Error updating animal status:', error)
     throw error
@@ -227,11 +258,15 @@ export async function updateAnimalStatus(
  */
 export async function deleteAnimal(id: string): Promise<void> {
   try {
-    const { errors } = await client.models.Animal.delete({ id })
-
-    if (errors) {
-      throw new Error(errors[0].message)
+    if (USE_MOCK_DATA) {
+      await new Promise((resolve) => setTimeout(resolve, 300))
+      const index = mockAnimalsStore.findIndex((a) => a.id === id)
+      if (index !== -1) {
+        mockAnimalsStore.splice(index, 1)
+      }
+      return
     }
+    throw new Error('Amplify not configured')
   } catch (error) {
     console.error('Error deleting animal:', error)
     throw error
@@ -241,6 +276,48 @@ export async function deleteAnimal(id: string): Promise<void> {
 // ============================================
 // Helper Functions
 // ============================================
+
+/**
+ * Apply filters to animals array (for mock data)
+ */
+function applyFilters(animals: Animal[], filters: AnimalFilters): Animal[] {
+  let result = [...animals]
+  
+  if (filters.search) {
+    const lowerSearch = filters.search.toLowerCase()
+    result = result.filter(
+      (a) =>
+        a.identifier.toLowerCase().includes(lowerSearch) ||
+        a.name?.toLowerCase().includes(lowerSearch)
+    )
+  }
+  
+  if (filters.sex) {
+    result = result.filter((a) => a.sex === filters.sex)
+  }
+  
+  if (filters.status) {
+    result = result.filter((a) => a.status === filters.status)
+  }
+  
+  if (filters.farmId) {
+    result = result.filter((a) => a.currentFarmId === filters.farmId)
+  }
+  
+  if (filters.pastureId) {
+    result = result.filter((a) => a.currentPastureId === filters.pastureId)
+  }
+  
+  if (filters.herdId) {
+    result = result.filter((a) => a.currentHerdId === filters.herdId)
+  }
+  
+  if (filters.breed) {
+    result = result.filter((a) => a.breed === filters.breed)
+  }
+  
+  return result
+}
 
 /**
  * Build DynamoDB filter from AnimalFilters
@@ -332,22 +409,17 @@ export async function getAnimalStatistics(
   female: number
 }> {
   try {
-    const { data, errors } = await client.models.Animal.list({
-      filter: { companyId: { eq: companyId } },
-    })
-
-    if (errors) {
-      throw new Error(errors[0].message)
+    if (USE_MOCK_DATA) {
+      await new Promise((resolve) => setTimeout(resolve, 200))
+      const animals = mockAnimalsStore.filter((a) => a.companyId === companyId)
+      return {
+        total: animals.length,
+        active: animals.filter((a) => a.status === 'active').length,
+        male: animals.filter((a) => a.sex === 'male').length,
+        female: animals.filter((a) => a.sex === 'female').length,
+      }
     }
-
-    const animals = data as Animal[]
-
-    return {
-      total: animals.length,
-      active: animals.filter((a) => a.status === 'active').length,
-      male: animals.filter((a) => a.sex === 'male').length,
-      female: animals.filter((a) => a.sex === 'female').length,
-    }
+    throw new Error('Amplify not configured')
   } catch (error) {
     console.error('Error fetching statistics:', error)
     throw error

@@ -20,6 +20,7 @@ interface AnimalCardProps {
   isSelected?: boolean
   showFarm?: boolean
   farmName?: string
+  pastureName?: string
 }
 
 export function AnimalCard({
@@ -28,6 +29,7 @@ export function AnimalCard({
   isSelected = false,
   showFarm = true,
   farmName,
+  pastureName,
 }: AnimalCardProps) {
   const photoUrl = getPrimaryPhotoUrl(animal)
   const placeholder = getAnimalPlaceholder(animal)
@@ -89,8 +91,17 @@ export function AnimalCard({
               <>
                 <span>·</span>
                 <span className="flex items-center gap-1 truncate">
-                  <span>📍</span>
+                  <span>🏡</span>
                   <span className="truncate">{farmName}</span>
+                </span>
+              </>
+            )}
+            {pastureName && (
+              <>
+                <span>·</span>
+                <span className="flex items-center gap-1 truncate">
+                  <span>🌾</span>
+                  <span className="truncate">{pastureName}</span>
                 </span>
               </>
             )}

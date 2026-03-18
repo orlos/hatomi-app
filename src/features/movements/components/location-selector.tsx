@@ -7,8 +7,8 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { useFarmPastures } from '../../hooks/use-pastures'
-import { useFarmHerds } from '../../hooks/use-herds'
+import { useFarmPastures } from '../hooks/use-pastures'
+import { useFarmHerds } from '../hooks/use-herds'
 import { CapacityBadge } from './capacity-badge'
 import { ChevronDown } from 'lucide-react'
 
